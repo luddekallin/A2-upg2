@@ -72,7 +72,7 @@ h4 {
 
   &__img-container {
     grid-column: 1/5;
-    background-image: url(images/main-img.png);
+    background-image: url(/../images/main-img.png);
     background-size: cover;
 
     @media screen and (min-width: $medium-screen-breakpoint) {
@@ -94,7 +94,7 @@ h4 {
   &__hamburger {
     grid-column: 4/5;
     margin-top: 1rem;
-    background-image: url(images/hamburger-menu.svg);
+    background-image: url(/../images/hamburger-menu.svg);
     background-repeat: no-repeat;
     background-color: #011827;
     border: none;
@@ -147,7 +147,7 @@ h4 {
 
       &__close-btn {
         position: relative;
-        background: url(images/hamburger-close.svg) no-repeat;
+        background: url(/../images/hamburger-close.svg) no-repeat;
 
         top: 2rem;
         right: -90%;

@@ -54,12 +54,12 @@ export function createChallengeCard(challenge, design = "figma") {
 
     image.before(media);
     media.appendChild(image);
-    image.src = "images/main-img.png";
+    image.src = "../images/main-img.png";
     const icon = document.createElement("img");
     if (challenge.type === "online") {
-      icon.src = "images/laptop.svg";
+      icon.src = "../images/laptop.svg";
     } else {
-      icon.src = "images/house.svg";
+      icon.src = "../images/house.svg";
     }
     icon.className = "challenges__card-icon";
     icon.alt = "";

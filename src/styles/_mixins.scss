@@ -4,6 +4,14 @@
   padding: 0.6rem 1.5rem;
   border-radius: 4px;
   text-decoration: none;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+
+  &:hover {
+    background-color: #810701;
+    color: white;
+  }
 }
 @mixin btn-blue {
   color: #8acfe5;
@@ -13,4 +21,12 @@
   margin-bottom: 3rem;
   font-weight: bold;
   text-decoration: none;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+
+  &:hover {
+    background-color: #082451;
+    color: white;
+  }
 }

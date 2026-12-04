@@ -1,12 +1,10 @@
-import { loadChallenges, getAvailableTime } from "../scripts/api.js";
-
 const modal = document.querySelector(".room-booking-modal");
 const closeButton = document.querySelector(".room-booking-modal__close");
 const roomTitle = document.querySelector("#header__chosen__room");
 const formRoomTitle = document.querySelector(".title-room");
 const bookingForm = document.querySelector(".booking-form");
 const thankYou = document.querySelector(".thank-you");
-const participantsSelect = document.querySelector(
+const participantsInput = document.querySelector(
   ".booking-form__participants",
 );
 
@@ -69,6 +67,36 @@ function populateTimes(times) {
   }
 }
 
+// Hämtar alla challenges från API:t
+async function loadChallenges() {
+  try {
+    const response = await fetch(
+      "https://lernia-sjj-assignments.vercel.app/api/challenges",
+    );
+
+    if (!response.ok) {
+      throw new Error(`Error: ${response.status} ${response.statusText}`);
+    }
+
+    const data = await response.json();
+    const challengesFromApi = Array.isArray(data)
+      ? data
+      : (data.challenges ?? []);
+
+    console.log("Challenges:", challengesFromApi);
+
+    for (const challenge of challengesFromApi) {
+      challengesMap.set(challenge.id, {
+        title: challenge.title,
+        minParticipants: challenge.minParticipants,
+        maxParticipants: challenge.maxParticipants,
+      });
+    }
+  } catch (error) {
+    console.error("Kunde inte ladda challenges från API:t:", error);
+  }
+}
+
 // Öppnar bokningsmodalen och fyller i valt rum
 function openBooking(challengeId) {
   if (!modal) return;
@@ -89,17 +117,13 @@ function openBooking(challengeId) {
       formRoomTitle.textContent = `Book this room: ${chosenRoom.title}`;
     }
 
-    if (participantsSelect) {
-      participantsSelect.innerHTML = "";
+    if (participantsInput) {
       const min = chosenRoom.minParticipants ?? 1;
       const max = chosenRoom.maxParticipants ?? 4;
 
-      for (let count = min; count <= max; count++) {
-        const option = document.createElement("option");
-        option.value = String(count);
-        option.textContent = `${count} ${count === 1 ? "participant" : "participants"}`;
-        participantsSelect.appendChild(option);
-      }
+      participantsInput.min = String(min);
+      participantsInput.max = String(max);
+      participantsInput.value = String(min);
     }
 
     console.log("Valt rum:", chosenRoom);
@@ -133,28 +157,37 @@ searchTimesBtn?.addEventListener("click", async () => {
   // Sparar valt datum
   selectedDate = chosenDate;
 
-  const availableTimes = await getAvailableTime(
-    selectedDate,
-    selectedChallengeId,
-    availableTimesContainer,
-  );
-  // Fyller knapparna och select-menyn med tider
-  populateTimes(availableTimes.slots);
+  try {
+    // Hämtar lediga tider för valt rum
+    const response = await fetch(
+      `https://lernia-sjj-assignments.vercel.app/api/booking/available-times?date=${selectedDate}&challenge=${selectedChallengeId}`,
+    );
 
-  // Gå vidare till steg 2
-  showStep(2);
+    if (!response.ok) {
+      throw new Error("Kunde inte hämta tider.");
+    }
+
+    const availableTimes = await response.json();
+
+    console.log("Available times:", availableTimes);
+
+    // Fyller knapparna och select-menyn med tider
+    populateTimes(availableTimes.slots);
+
+    // Gå vidare till steg 2
+    showStep(2);
+  } catch (error) {
+    console.error(error);
+
+    if (availableTimesContainer) {
+      availableTimesContainer.textContent = "Could not load available times.";
+    }
+  }
 });
 
 // Initierar sidan och öppnar ev. rum från URL (?challenge=...)
 async function initBooking() {
-  const challengesFromApi = await loadChallenges();
-  for (const challenge of challengesFromApi) {
-    challengesMap.set(challenge.id, {
-      title: challenge.title,
-      minParticipants: challenge.minParticipants,
-      maxParticipants: challenge.maxParticipants,
-    });
-  }
+  await loadChallenges();
 
   const params = new URLSearchParams(window.location.search);
   const challengeIdFromUrl = params.get("challenge");
@@ -194,7 +227,7 @@ bookingForm?.addEventListener("submit", function (e) {
   const name = document.querySelector("#name")?.value ?? "";
   const email = document.querySelector("#email")?.value ?? "";
   const time = timesSelect?.value ?? "";
-  const participants = participantsSelect?.value ?? "";
+  const participants = participantsInput?.value ?? "";
 
   console.log("Bokning inskickad", {
     challengeId: selectedChallengeId,

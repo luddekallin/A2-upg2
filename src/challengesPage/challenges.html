@@ -166,7 +166,12 @@
           <select id="times" class="booking-form__times"></select>
 
           <label for="participants">How many participants?</label>
-          <select id="participants" class="booking-form__participants"></select>
+          <input type="number" 
+          id="participants" 
+          class="booking-form__participants"
+          step="1"
+          required
+          />
 
           <button class="booking-form__submit" type="submit">
             Submit booking

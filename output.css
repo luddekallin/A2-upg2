@@ -57,7 +57,7 @@
 
 .room-booking-modal__content {
   position: relative;
-  background-color: #011827;
+  background-color: #021928;
   color: white;
   width: 800px;
   max-width: 90%;
@@ -161,7 +161,7 @@
   display: block;
   width: 180px;
   height: 35px;
-  background-color: #011827;
+  background-color: #021928;
   color: white;
   border: 2px solid white;
   border-radius: 4px;
@@ -171,7 +171,7 @@
 #email,
 .booking-form__times,
 .booking-form__participants {
-  background-color: #011827;
+  background-color: #021928;
   color: white;
   border: 2px solid white;
   border-radius: 4px;
@@ -196,7 +196,7 @@
 }
 
 input[type=date] {
-  background-color: #011827;
+  background-color: #021928;
   color: white;
 }
 
@@ -558,7 +558,7 @@ h4 {
 }
 
 .header {
-  background-color: #011827;
+  background-color: #021928;
   display: grid;
   grid-template-columns: 6.8rem 3.6rem auto 3rem;
 }
@@ -610,7 +610,7 @@ h4 {
   margin-top: 1rem;
   background-image: url(images/hamburger-menu.svg);
   background-repeat: no-repeat;
-  background-color: #011827;
+  background-color: #021928;
   border: none;
   width: 100%;
   height: 2rem;
@@ -648,7 +648,7 @@ h4 {
   width: 90%;
   height: 95%;
   margin: 1rem;
-  background-color: #011827;
+  background-color: #021928;
   box-shadow: 0 0 20rem white;
   z-index: 100;
   align-content: center;
@@ -851,7 +851,7 @@ h4 {
   }
 }
 .panels__info {
-  background-color: #011827;
+  background-color: #021928;
   color: white;
   display: flex;
   flex-direction: column;
@@ -971,7 +971,7 @@ h4 {
   display: grid;
   margin-top: 4rem;
   padding: 2rem 0.7rem;
-  background-color: #011827;
+  background-color: #021928;
   color: white;
   font-size: 0.72rem;
 }

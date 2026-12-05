@@ -37,6 +37,12 @@
     grid-template-columns: 1fr 1fr 1fr;
   }
 }
+@media screen and (min-width: 1700px) {
+  .challenges__rooms {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    max-width: 64rem;
+  }
+}
 
 .room-booking-modal {
   display: none;

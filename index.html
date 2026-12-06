@@ -33,7 +33,7 @@
               >Play on-site</a
             >
           </li>
-          <li><a class="header__nav__element">The story</a></li>
+          <li><a class="header__nav__element" href="#about" data-info-page="about">The story</a></li>
           <li><a class="header__nav__element">Contact us</a></li>
         </ul>
       </nav>
@@ -154,7 +154,7 @@
       <nav class="footer__site-map">
         <h2 class="footer__site-map__title">Site map</h2>
         <ul class="footer__site-map__list">
-          <li><a class="footer__site-map__list__story">The Story</a></li>
+          <li><a class="footer__site-map__list__story" href="#about" data-info-page="about">The Story</a></li>
           <li><a class="footer__site-map__list__contact">Contact Us</a></li>
           <li><a class="footer__site-map__list__legal">Legal</a></li>
           <br />
@@ -239,7 +239,37 @@
       </div>
     </div>
 
+      <div
+        class="info-modal"
+        id="infoModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="infoModalTitle"
+        aria-hidden="true"
+      >
+        <div class="info-modal__overlay" id="infoModalOverlay"></div>
+
+        <div class="info-modal__content">
+          <button
+            class="info-modal__close"
+            id="infoModalClose"
+            type="button"
+            aria-label="Close"
+          >
+            <span class="info-modal__close-line"></span>
+            <span class="info-modal__close-line"></span>
+          </button>
+
+          <h1 class="info-modal__title" id="infoModalTitle"></h1>
+          <div class="info-modal__body" id="infoModalBody"></div>
+        </div>
+      </div>
+
+
+      
     <script type="module" src="src/bookingModal/booking.js"></script>
     <script type="module" src="src/scripts/script.js"></script>
+    <script type="module" src="src/infoModal/infoModal.js"></script>
+
   </body>
 </html>

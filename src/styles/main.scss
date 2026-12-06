@@ -7,6 +7,8 @@ $large-screen-breakpoint: 1280px;
 @use "../bookingModal/booking";
 @use "../styles/filter";
 @use "../challengeCard/challengeCard";
+@use "../infoModal/info-modal";
+
 
 @keyframes fade-in {
   from {
@@ -501,11 +503,13 @@ h4 {
 
     &__list {
       list-style-type: none;
+      text-decoration: none;
       padding: 0;
       margin: 0;
 
       &__online,
-      &__on-site {
+      &__on-site,
+      &__story {
         text-decoration: none;
         color: white;
       }

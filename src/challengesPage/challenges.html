@@ -46,7 +46,11 @@
       <button class="challenges__filter-btn" id="filterButton">
         Filter challenges
       </button>
-      <div class="filter hidden" id="filterBlock">
+
+      <div class="filter-modal" id="filterModal" aria-hidden="true">
+      <div class="filter-modal__overlay" id="filterModalOverlay"></div>
+
+      <div class="filter hidden" id="filterBlock" role="dialog" aria-modal="true" aria-labelledby="filterTitle">
         <button
           id="closeButton"
           class="filter__close-btn"
@@ -58,7 +62,7 @@
         </button>
 
         <nav class="filter__nav">
-          <h1 class="filter__title">Filter challenges</h1>
+          <h1 class="filter__title" id="filterTitle">Filter challenges</h1>
 
           <div class="filter__columns">
             <div class="filter__type">
@@ -121,7 +125,10 @@
               placeholder="Start typing to filter"
             />
           </div>
+
+          <button class="filter__show-challenges-btn" id="showChallengesButton" type="button">Show challenges</button>
         </nav>
+      </div>
       </div>
 
       <p id="no-matches-message" class="filter__no-matches hidden">

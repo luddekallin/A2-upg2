@@ -256,15 +256,6 @@ filterButton.addEventListener("click", openFilterModal);
 closeButton.addEventListener("click", closeFilterModal);
 filterOverlay.addEventListener("click", closeFilterModal);
 
-document.addEventListener("keydown", (event) => {
-  if (
-    event.key === "Escape" &&
-    filterModal.classList.contains("filter-modal--open")
-  ) {
-    closeFilterModal();
-  }
-});
-
 window.addEventListener("resize", () => {
   if (!isMobile()) {
     filterModal.classList.remove("filter-modal--open");

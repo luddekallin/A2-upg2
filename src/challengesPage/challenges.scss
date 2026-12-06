@@ -8,17 +8,7 @@
     margin: 2rem 0 1rem;
   }
   &__filter-btn {
-    display: block;
-    margin: 0 auto;
-    margin-bottom: 1.5rem;
-    cursor: pointer;
-    background-color: transparent;
-    border: 2px solid #36769d;
-    color: #36769d;
-    font-size: 0.8rem;
-    font-weight: 700;
-    padding: 0.6rem 1.5rem;
-    border-radius: 5px;
+    @include btn-blue;
   }
   &__rooms {
     display: grid;

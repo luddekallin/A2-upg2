@@ -453,13 +453,17 @@ input[type=date]::-webkit-calendar-picker-indicator {
   }
 }
 .filter__show-challenges-btn {
-  color: #8acfe5;
-  border: 2px solid #8acfe5;
-  border-radius: 4px;
-  padding: 0.5rem 2rem;
-  margin-bottom: 3rem;
-  font-weight: bold;
-  text-decoration: none;
+  display: block;
+  margin: 0 auto;
+  margin-bottom: 1.5rem;
+  cursor: pointer;
+  background-color: transparent;
+  border: 2px solid #36769d;
+  color: #36769d;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.6rem 1.5rem;
+  border-radius: 5px;
 }
 @media (max-width: 767px) {
   .filter__show-challenges-btn {

@@ -8,6 +8,7 @@ const activeFilters = {
   searchText: "",
   includeOnline: initialType === "onsite" ? false : true,
   includeOnsite: initialType === "online" ? false : true,
+  matchAllTags: true,
 };
 
 // Här sparas alla original-challenges när de hämtats från API:et
@@ -119,7 +120,13 @@ export function filterChallenges(challenges) {
 
     const matchesTag =
       activeFilters.tag.length === 0 ||
-      activeFilters.tag.every((tag) => challenge.labels.includes(tag));
+      (activeFilters.matchAllTags
+        ? activeFilters.tag.every((tag) =>
+            challenge.labels.includes(tag),
+          )
+        : activeFilters.tag.some((tag) =>
+            challenge.labels.includes(tag),
+          ));
 
     const searchText = activeFilters.searchText.toLowerCase();
     let matchesSearch = challenge;
@@ -186,6 +193,13 @@ for (let i = 0; i < tagBtns.length; i++) {
     }
   });
 }
+
+//skapar eventlistener för switch
+const tagSwitch = document.querySelector("#tagSwitch");
+tagSwitch.addEventListener("change", (event) => {
+  activeFilters.matchAllTags = !event.target.checked;
+  updateFilteredChallenges();
+});
 
 //function för att hitta och ta bort tag från activeFilters
 function removeItem(itemToRemove) {

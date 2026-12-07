@@ -47,18 +47,17 @@
 @keyframes modalSlideDown {
   0% {
     opacity: 0;
-    transform: translateY(-50px);
+    transform: translateY(-30px);
   }
   50% {
-    opacity: 0.5;
+    opacity: 1;
     transform: translateY(10px);
   }
   70% {
-    opacity: 1;
-    transform: translateY(5px);
+    transform: translateY(-5px);
   }
   80% {
-    transform: translateY(10px);
+    transform: translateY(5px);
   }
   100% {
     transform: translateY(0);
@@ -114,7 +113,8 @@
   margin-top: -4rem;
 }
 .booking-form input[type=text],
-.booking-form input[type=email] {
+.booking-form input[type=email],
+.booking-form input[type=tel] {
   width: 50%;
 }
 .booking-form__times, .booking-form__participants {
@@ -195,6 +195,7 @@
 
 #name,
 #email,
+#phone,
 .booking-form__times,
 .booking-form__participants {
   background-color: #021928;
@@ -203,11 +204,6 @@
   border-radius: 4px;
   height: 32px;
   padding: 0 0.5rem;
-}
-
-#name,
-#email {
-  width: 280px;
 }
 
 .booking-form__times,
@@ -670,6 +666,16 @@ input[type=date]::-webkit-calendar-picker-indicator {
   min-height: 8.5rem;
 }
 
+@keyframes challengeFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
 .info-modal {
   position: fixed;
   inset: 0;
@@ -687,8 +693,6 @@ input[type=date]::-webkit-calendar-picker-indicator {
 .info-modal__content {
   position: relative;
   z-index: 1;
-  width: min(92vw, 39rem);
-  max-height: 85vh;
   margin: 8vh auto 0;
   padding: 2rem 1.5rem;
   overflow-y: auto;
@@ -755,16 +759,6 @@ body.info-modal-open {
   }
 }
 
-@keyframes challengeFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
 @keyframes fade-in {
   from {
     opacity: 0;

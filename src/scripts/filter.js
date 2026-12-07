@@ -125,7 +125,6 @@ export function filterChallenges(challenges) {
     let matchesSearch = challenge;
     if(searchText.length > 2){
       matchesSearch =
-      challenge.title.toLowerCase().includes(searchText) ||
         challenge.title.toLowerCase().includes(searchText) ||
         challenge.description.toLowerCase().includes(searchText);
     }

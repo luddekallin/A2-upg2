@@ -1356,3 +1356,11 @@ h4 {
   padding: 0;
   margin: 0;
 }
+
+.challenges__card {
+  transition: box-shadow 0.3s ease;
+}
+
+.challenges__card:hover {
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}

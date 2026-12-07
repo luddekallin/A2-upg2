@@ -19,6 +19,11 @@
   font-weight: 700;
   padding: 0.6rem 1.5rem;
   border-radius: 5px;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+.challenges__filter-btn:hover {
+  background-color: #36769d;
+  color: white;
 }
 .challenges__rooms {
   display: grid;
@@ -156,6 +161,15 @@
   padding: 0.6rem 1.5rem;
   border-radius: 4px;
   text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+.confirm-booking-btn:hover,
+.booking-form__submit:hover {
+  background-color: #810701;
+  color: white;
+}
+.confirm-booking-btn,
+.booking-form__submit {
   border: none;
 }
 
@@ -645,6 +659,13 @@ input[type=date]::-webkit-calendar-picker-indicator {
   padding: 0.6rem 1.5rem;
   border-radius: 4px;
   text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+.challenges__card__btn:hover {
+  background-color: #810701;
+  color: white;
+}
+.challenges__card__btn {
   margin: 0;
   padding: 0.45rem 0.8rem;
   font-size: 0.64rem;
@@ -869,12 +890,31 @@ h4 {
   list-style: none;
 }
 .header__nav__element {
+  position: relative;
+  display: inline-block;
+  line-height: 1.1;
   text-decoration: none;
   color: white;
+  transition: color 0.25s ease;
+}
+.header__nav__element::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 0.125rem;
+  background-color: #8acfe5;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
 }
 .header__nav__element:hover {
   cursor: pointer;
   color: #8acfe5;
+}
+.header__nav__element:hover::after {
+  transform: scaleX(1);
 }
 @media screen and (min-width: 870px) {
   .header__nav {
@@ -952,6 +992,11 @@ h4 {
   color: black;
   text-decoration: none;
   border-radius: 5px;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+.btns__on-site:hover {
+  background-color: #082451;
+  color: white;
 }
 @media screen and (min-width: 870px) {
   .btns__on-site {
@@ -969,6 +1014,10 @@ h4 {
   font-weight: bold;
   color: #36769d;
   text-decoration: underline;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+.btns__online:hover {
+  color: #082451;
 }
 @media screen and (min-width: 870px) {
   .btns__online {
@@ -981,6 +1030,11 @@ h4 {
     color: white;
     padding: 0.72rem 1.92rem;
     border-radius: 5px;
+    transition: background-color 0.25s ease;
+  }
+  .btns__online:hover {
+    background-color: #810701;
+    color: white;
   }
 }
 
@@ -1173,6 +1227,11 @@ h4 {
   padding: 0.6rem 1.5rem;
   border-radius: 4px;
   text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+.panels__1__btn:hover {
+  background-color: #810701;
+  color: white;
 }
 .panels__2 {
   margin: 1rem 0.7rem;
@@ -1207,6 +1266,11 @@ h4 {
   padding: 0.6rem 1.5rem;
   border-radius: 4px;
   text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+.panels__2__btn:hover {
+  background-color: #810701;
+  color: white;
 }
 
 .footer {
@@ -1254,8 +1318,31 @@ h4 {
   margin: 0;
 }
 .footer__site-map__list__online, .footer__site-map__list__on-site, .footer__site-map__list__story {
+  position: relative;
+  display: inline-block;
+  line-height: 1.1;
   text-decoration: none;
   color: white;
+  transition: color 0.25s ease;
+}
+.footer__site-map__list__online::after, .footer__site-map__list__on-site::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 0.125rem;
+  background-color: #8acfe5;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+.footer__site-map__list__online:hover, .footer__site-map__list__on-site:hover {
+  cursor: pointer;
+  color: #8acfe5;
+}
+.footer__site-map__list__online:hover::after, .footer__site-map__list__on-site:hover::after {
+  transform: scaleX(1);
 }
 .footer__follow {
   margin-bottom: 1rem;

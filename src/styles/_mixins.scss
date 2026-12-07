@@ -4,18 +4,34 @@
   padding: 0.6rem 1.5rem;
   border-radius: 4px;
   text-decoration: none;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+
+  &:hover {
+    background-color: #810701;
+    color: white;
+  }
 }
 
 @mixin btn-blue {
-    display: block;
-    margin: 0 auto;
-    margin-bottom: 1.5rem;
-    cursor: pointer;
-    background-color: transparent;
-    border: 2px solid #36769d;
-    color: #36769d;
-    font-size: 0.8rem;
-    font-weight: 700;
-    padding: 0.6rem 1.5rem;
-    border-radius: 5px;
+  display: block;
+  margin: 0 auto;
+  margin-bottom: 1.5rem;
+  cursor: pointer;
+  background-color: transparent;
+  border: 2px solid #36769d;
+  color: #36769d;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.6rem 1.5rem;
+  border-radius: 5px;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+
+  &:hover {
+    background-color: #36769d;
+    color: white;
   }
+}

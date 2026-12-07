@@ -7,6 +7,9 @@ $large-screen-breakpoint: 1280px;
 @use "../bookingModal/booking";
 @use "../styles/filter";
 @use "../challengeCard/challengeCard";
+@use "../infoModal/info-modal";
+
+@use "./variables" as *;
 
 @keyframes fade-in {
   from {
@@ -45,7 +48,7 @@ h4 {
 }
 
 .header {
-  background-color: #011827;
+  background-color: $primary-color;
   display: grid;
   grid-template-columns: 6.8rem 3.6rem auto 3rem;
 
@@ -96,7 +99,7 @@ h4 {
     margin-top: 1rem;
     background-image: url(images/hamburger-menu.svg);
     background-repeat: no-repeat;
-    background-color: #011827;
+    background-color: $primary-color;
     border: none;
     width: 100%;
     height: 2rem;
@@ -156,7 +159,7 @@ h4 {
       width: 90%;
       height: 95%;
       margin: 1rem;
-      background-color: #011827;
+      background-color: $primary-color;
       box-shadow: 0 0 20rem white;
       z-index: 100;
 
@@ -393,7 +396,7 @@ h4 {
   }
 
   &__info {
-    background-color: #011827;
+    background-color: $primary-color;
     color: white;
     display: flex;
     flex-direction: column;
@@ -508,7 +511,7 @@ h4 {
   display: grid;
   margin-top: 4rem;
   padding: 2rem 0.7rem;
-  background-color: #011827;
+  background-color: $primary-color;
   color: white;
   font-size: 0.72rem;
 
@@ -544,11 +547,13 @@ h4 {
 
     &__list {
       list-style-type: none;
+      text-decoration: none;
       padding: 0;
       margin: 0;
 
       &__online,
-      &__on-site {
+      &__on-site,
+      &__story {
         position: relative;
         display: inline-block;
         line-height: 1.1;

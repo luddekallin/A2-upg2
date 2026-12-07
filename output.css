@@ -1101,14 +1101,14 @@ h4 {
 .footer__site-map__list__online:hover::after, .footer__site-map__list__on-site:hover::after {
   transform: scaleX(1);
 }
-.footer__site-map__list__follow {
+.footer__follow {
   margin-bottom: 1rem;
 }
-.footer__site-map__list__follow__title {
+.footer__follow__title {
   font-weight: bold;
   margin-bottom: 0.4rem;
 }
-.footer__site-map__list__follow__list {
+.footer__follow__list {
   list-style-type: none;
   padding: 0;
   margin: 0;

@@ -120,13 +120,14 @@ export function filterChallenges(challenges) {
     const matchesTag =
       activeFilters.tag.length === 0 ||
       activeFilters.tag.every((tag) => challenge.labels.includes(tag));
-      
+
     const searchText = activeFilters.searchText.toLowerCase();
     let matchesSearch = challenge;
     if(searchText.length > 2){
       matchesSearch =
       challenge.title.toLowerCase().includes(searchText) ||
-      challenge.description.toLowerCase().includes(searchText);
+        challenge.title.toLowerCase().includes(searchText) ||
+        challenge.description.toLowerCase().includes(searchText);
     }
 
     return matchesRating && matchesType && matchesTag && matchesSearch;

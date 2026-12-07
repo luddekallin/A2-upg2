@@ -1,4 +1,5 @@
 @use "../styles/mixins";
+@use "../styles/variables" as *;
 
 @keyframes modalSlideDown {
   0% {
@@ -44,7 +45,7 @@
 
 .room-booking-modal__content {
   position: relative;
-  background-color: #011827;
+  background-color: $primary-color;
   color: white;
   width: 800px;
   max-width: 90%;
@@ -148,7 +149,7 @@
   display: block;
   width: 180px;
   height: 35px;
-  background-color: #011827;
+  background-color: $primary-color;
   color: white;
   border: 2px solid white;
   border-radius: 4px;
@@ -158,7 +159,7 @@
 #email,
 .booking-form__times,
 .booking-form__participants {
-  background-color: #011827;
+  background-color: $primary-color;
   color: white;
   border: 2px solid white;
   border-radius: 4px;
@@ -183,7 +184,7 @@
 }
 
 input[type="date"] {
-  background-color: #011827;
+  background-color: $primary-color;
   color: white;
 }
 

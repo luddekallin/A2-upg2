@@ -4,6 +4,19 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>[ESC] Hacker Escape Rooms</title>
+
+    <meta property="og:title" content="[Esc] Hacker Escape Rooms" />
+    <meta
+      property="og:description"
+      content="Take the ultimate challenge, online or onsite."
+    />
+    <meta
+      property="og:image"
+      content="https://luddekallin.github.io/A2-upg2/images/main-img.png"
+    />
+    <meta property="og:url" content="https://luddekallin.github.io/A2-upg2/" />
+    <meta property="og:type" content="website" />
+
     <link
       href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap"
       rel="stylesheet"
@@ -33,7 +46,11 @@
               >Play on-site</a
             >
           </li>
-          <li><a class="header__nav__element" href="#about" data-info-page="about">The story</a></li>
+          <li>
+            <a class="header__nav__element" href="#about" data-info-page="about"
+              >The story</a
+            >
+          </li>
           <li><a class="header__nav__element">Contact us</a></li>
         </ul>
       </nav>
@@ -154,7 +171,14 @@
       <nav class="footer__site-map">
         <h2 class="footer__site-map__title">Site map</h2>
         <ul class="footer__site-map__list">
-          <li><a class="footer__site-map__list__story" href="#about" data-info-page="about">The Story</a></li>
+          <li>
+            <a
+              class="footer__site-map__list__story"
+              href="#about"
+              data-info-page="about"
+              >The Story</a
+            >
+          </li>
           <li><a class="footer__site-map__list__contact">Contact Us</a></li>
           <li><a class="footer__site-map__list__legal">Legal</a></li>
           <br />
@@ -218,11 +242,12 @@
           <select id="times" class="booking-form__times"></select>
 
           <label for="participants">How many participants?</label>
-          <input type="number" 
-          id="participants" 
-          class="booking-form__participants"
-          step="1"
-          required
+          <input
+            type="number"
+            id="participants"
+            class="booking-form__participants"
+            step="1"
+            required
           />
 
           <button class="booking-form__submit" type="submit">
@@ -239,37 +264,34 @@
       </div>
     </div>
 
-      <div
-        class="info-modal"
-        id="infoModal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="infoModalTitle"
-        aria-hidden="true"
-      >
-        <div class="info-modal__overlay" id="infoModalOverlay"></div>
+    <div
+      class="info-modal"
+      id="infoModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="infoModalTitle"
+      aria-hidden="true"
+    >
+      <div class="info-modal__overlay" id="infoModalOverlay"></div>
 
-        <div class="info-modal__content">
-          <button
-            class="info-modal__close"
-            id="infoModalClose"
-            type="button"
-            aria-label="Close"
-          >
-            <span class="info-modal__close-line"></span>
-            <span class="info-modal__close-line"></span>
-          </button>
+      <div class="info-modal__content">
+        <button
+          class="info-modal__close"
+          id="infoModalClose"
+          type="button"
+          aria-label="Close"
+        >
+          <span class="info-modal__close-line"></span>
+          <span class="info-modal__close-line"></span>
+        </button>
 
-          <h1 class="info-modal__title" id="infoModalTitle"></h1>
-          <div class="info-modal__body" id="infoModalBody"></div>
-        </div>
+        <h1 class="info-modal__title" id="infoModalTitle"></h1>
+        <div class="info-modal__body" id="infoModalBody"></div>
       </div>
+    </div>
 
-
-      
     <script type="module" src="src/bookingModal/booking.js"></script>
     <script type="module" src="src/scripts/script.js"></script>
     <script type="module" src="src/infoModal/infoModal.js"></script>
-
   </body>
 </html>

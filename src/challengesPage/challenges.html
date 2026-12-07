@@ -3,6 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta property="og:title" content="Our Challenges | Hacker Escape Rooms" />
+    <meta
+      property="og:description"
+      content="Explore our hacker escape room challenges, online or onsite."
+    />
+    <meta
+      property="og:image"
+      content="https://luddekallin.github.io/A2-upg2/images/main-img.png"
+    />
+    <meta property="og:url" content="https://luddekallin.github.io/A2-upg2/src/challengesPage/challenges.html">
+    <meta property="og:type" content="website" />
+
     <link
       href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap"
       rel="stylesheet"
@@ -35,7 +48,11 @@
               >Play on-site</a
             >
           </li>
-          <li><a class="header__nav__element" href="#about" data-info-page="about">The story</a></li>
+          <li>
+            <a class="header__nav__element" href="#about" data-info-page="about"
+              >The story</a
+            >
+          </li>
           <li><a class="header__nav__element">Contact us</a></li>
         </ul>
       </nav>
@@ -48,59 +65,65 @@
       </button>
 
       <div class="filter-modal" id="filterModal" aria-hidden="true">
-      <div class="filter-modal__overlay" id="filterModalOverlay"></div>
+        <div class="filter-modal__overlay" id="filterModalOverlay"></div>
 
-      <div class="filter hidden" id="filterBlock" role="dialog" aria-modal="true" aria-labelledby="filterTitle">
-        <button
-          id="closeButton"
-          class="filter__close-btn"
-          type="button"
-          aria-label="Close filter-challenges"
+        <div
+          class="filter hidden"
+          id="filterBlock"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="filterTitle"
         >
-          <span class="filter__close-line"></span>
-          <span class="filter__close-line"></span>
-        </button>
+          <button
+            id="closeButton"
+            class="filter__close-btn"
+            type="button"
+            aria-label="Close filter-challenges"
+          >
+            <span class="filter__close-line"></span>
+            <span class="filter__close-line"></span>
+          </button>
 
-        <nav class="filter__nav">
-          <h1 class="filter__title" id="filterTitle">Filter challenges</h1>
+          <nav class="filter__nav">
+            <h1 class="filter__title" id="filterTitle">Filter challenges</h1>
 
-          <div class="filter__columns">
-            <div class="filter__type">
-              <h2 class="filter__subtitle">By type</h2>
-              <ul class="filter__type-list">
-                <li class="filter__type-item">
-                  <input
-                    type="checkbox"
-                    id="filter-online"
-                    class="filter__checkbox"
-                    checked
-                  />
-                  <label for="filter-online" class="filter__type-label"
-                    >Include online challenges</label
-                  >
-                </li>
-                <li class="filter__type-item">
-                  <input
-                    type="checkbox"
-                    id="filter-onsite"
-                    class="filter__checkbox"
-                    checked
-                  />
-                  <label for="filter-onsite" class="filter__type-label"
-                    >Include on-site challenges</label
-                  >
-                </li>
-              </ul>
-            </div>
-
-            <div class="filter__rating">
-              <h2 class="filter__subtitle">By rating</h2>
-              <div class="filter__rating-wrapper">
-                <div id="min-stars" class="star-rating"></div>
-                <p class="filter__rating-separator">to</p>
-                <div id="max-stars" class="star-rating"></div>
+            <div class="filter__columns">
+              <div class="filter__type">
+                <h2 class="filter__subtitle">By type</h2>
+                <ul class="filter__type-list">
+                  <li class="filter__type-item">
+                    <input
+                      type="checkbox"
+                      id="filter-online"
+                      class="filter__checkbox"
+                      checked
+                    />
+                    <label for="filter-online" class="filter__type-label"
+                      >Include online challenges</label
+                    >
+                  </li>
+                  <li class="filter__type-item">
+                    <input
+                      type="checkbox"
+                      id="filter-onsite"
+                      class="filter__checkbox"
+                      checked
+                    />
+                    <label for="filter-onsite" class="filter__type-label"
+                      >Include on-site challenges</label
+                    >
+                  </li>
+                </ul>
               </div>
-            </div>
+
+              <div class="filter__rating">
+                <h2 class="filter__subtitle">By rating</h2>
+                <div class="filter__rating-wrapper">
+                  <div id="min-stars" class="star-rating"></div>
+                  <p class="filter__rating-separator">to</p>
+                  <div id="max-stars" class="star-rating"></div>
+                </div>
+              </div>
 
             <div class="filter__tags">
               <h2 class="filter__subtitle">By tags</h2>
@@ -124,20 +147,27 @@
                 <p class="filter__tag-switch__txt">Some tag</p>
               </div>
             </div>
-          </div>
 
-          <div class="filter__search">
-            <h3 class="filter__search-title">Or type to search for keyword</h3>
-            <input
-              type="text"
-              class="filter__search-input"
-              placeholder="Start typing to filter"
-            />
-          </div>
+            <div class="filter__search">
+              <h3 class="filter__search-title">
+                Or type to search for keyword
+              </h3>
+              <input
+                type="text"
+                class="filter__search-input"
+                placeholder="Start typing to filter"
+              />
+            </div>
 
-          <button class="filter__show-challenges-btn" id="showChallengesButton" type="button">Show challenges</button>
-        </nav>
-      </div>
+            <button
+              class="filter__show-challenges-btn"
+              id="showChallengesButton"
+              type="button"
+            >
+              Show challenges
+            </button>
+          </nav>
+        </div>
       </div>
 
       <p id="no-matches-message" class="filter__no-matches hidden">
@@ -182,11 +212,12 @@
           <select id="times" class="booking-form__times"></select>
 
           <label for="participants">How many participants?</label>
-          <input type="number" 
-          id="participants" 
-          class="booking-form__participants"
-          step="1"
-          required
+          <input
+            type="number"
+            id="participants"
+            class="booking-form__participants"
+            step="1"
+            required
           />
 
           <button class="booking-form__submit" type="submit">
@@ -216,7 +247,14 @@
       <nav class="footer__site-map">
         <h2 class="footer__site-map__title">Site map</h2>
         <ul class="footer__site-map__list">
-          <li><a class="footer__site-map__list__story" href="#about" data-info-page="about">The Story</a></li>
+          <li>
+            <a
+              class="footer__site-map__list__story"
+              href="#about"
+              data-info-page="about"
+              >The Story</a
+            >
+          </li>
           <li><a class="footer__site-map__list__contact">Contact Us</a></li>
           <li><a class="footer__site-map__list__legal">Legal</a></li>
           <br />
@@ -247,31 +285,31 @@
       </nav>
     </footer>
 
-          <div
-        class="info-modal"
-        id="infoModal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="infoModalTitle"
-        aria-hidden="true"
-      >
-        <div class="info-modal__overlay" id="infoModalOverlay"></div>
+    <div
+      class="info-modal"
+      id="infoModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="infoModalTitle"
+      aria-hidden="true"
+    >
+      <div class="info-modal__overlay" id="infoModalOverlay"></div>
 
-        <div class="info-modal__content">
-          <button
-            class="info-modal__close"
-            id="infoModalClose"
-            type="button"
-            aria-label="Close"
-          >
-            <span class="info-modal__close-line"></span>
-            <span class="info-modal__close-line"></span>
-          </button>
+      <div class="info-modal__content">
+        <button
+          class="info-modal__close"
+          id="infoModalClose"
+          type="button"
+          aria-label="Close"
+        >
+          <span class="info-modal__close-line"></span>
+          <span class="info-modal__close-line"></span>
+        </button>
 
-          <h1 class="info-modal__title" id="infoModalTitle"></h1>
-          <div class="info-modal__body" id="infoModalBody"></div>
-        </div>
+        <h1 class="info-modal__title" id="infoModalTitle"></h1>
+        <div class="info-modal__body" id="infoModalBody"></div>
       </div>
+    </div>
 
     <script type="module" src="../scripts/filter.js"></script>
     <script type="module" src="../challengesPage/challenges.js"></script>

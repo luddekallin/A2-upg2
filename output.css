@@ -419,6 +419,7 @@ input[type=date]::-webkit-calendar-picker-indicator {
   border-radius: 8px;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
   margin: 0.5rem;
+  animation: challengeFadeIn 0.3s ease-out forwards;
 }
 .challenges__card__img {
   width: 100%;
@@ -523,6 +524,16 @@ input[type=date]::-webkit-calendar-picker-indicator {
   min-height: 8.5rem;
 }
 
+@keyframes challengeFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
 @keyframes fade-in {
   from {
     opacity: 0;

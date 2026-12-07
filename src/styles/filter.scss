@@ -1,3 +1,5 @@
+@use "../styles/_mixins" as *;
+
 .filter {
   background-color: transparent;
   border: 0.15rem solid #72808a;
@@ -227,3 +229,113 @@
 .hidden {
   display: none !important;
 }
+
+.filter-modal {
+  @media (min-width: 768px) {
+    display: contents;
+  }
+
+  @media (max-width: 767px) {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+
+    &--open {
+      display: block;
+    }
+  }
+
+  &__overlay {
+    display: none;
+
+    @media (max-width: 767px) {
+      position: absolute;
+      inset: 0;
+      display: block;
+      background-color: rgba(0, 0, 0, 0.5);
+    }
+  }
+}
+
+.filter {
+  @media (max-width: 767px) {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-height: 100vh;
+    margin: 0;
+    padding: 1rem 1rem 1rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background-color: white;
+    border: none;
+  }
+
+  &__show-challenges-btn {
+    @include btn-blue;
+    @media (max-width: 767px) {
+      width: 100%;
+      margin-top: 1rem;
+    }
+    @media (min-width: 768px) {
+      display: none;
+    }
+  }
+}
+
+
+.filter__nav {
+  @media (max-width: 767px) {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+}
+
+.filter__columns {
+  @media (max-width: 768px) {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 0;
+  }
+}
+
+.filter__type,
+.filter__rating,
+.filter__tags {
+  @media (max-width: 767px) {
+    margin-left: 0;
+  }
+}
+
+.filter__search {
+  @media (max-width: 767px) {
+    align-items: stretch;
+    margin: 0;
+  }
+}
+
+.filter__search-title {
+  @media (max-width: 767px) {
+    width: 100%;
+  }
+}
+
+.filter__search-input {
+  @media (max-width: 767px) {
+    width: 100%;
+  }
+}
+
+
+body.filter-modal-open {
+  @media (max-width: 767px) {
+    overflow: hidden;
+  }
+}
+

@@ -433,6 +433,126 @@ input[type=date]::-webkit-calendar-picker-indicator {
   display: none !important;
 }
 
+@media (min-width: 768px) {
+  .filter-modal {
+    display: contents;
+  }
+}
+@media (max-width: 767px) {
+  .filter-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+  }
+  .filter-modal--open {
+    display: block;
+  }
+}
+.filter-modal__overlay {
+  display: none;
+}
+@media (max-width: 767px) {
+  .filter-modal__overlay {
+    position: absolute;
+    inset: 0;
+    display: block;
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+}
+
+@media (max-width: 767px) {
+  .filter {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-height: 100vh;
+    margin: 0;
+    padding: 1rem 1rem 1rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background-color: white;
+    border: none;
+  }
+}
+.filter__show-challenges-btn {
+  display: block;
+  margin: 0 auto;
+  margin-bottom: 1.5rem;
+  cursor: pointer;
+  background-color: transparent;
+  border: 2px solid #36769d;
+  color: #36769d;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.6rem 1.5rem;
+  border-radius: 5px;
+}
+@media (max-width: 767px) {
+  .filter__show-challenges-btn {
+    width: 100%;
+    margin-top: 1rem;
+  }
+}
+@media (min-width: 768px) {
+  .filter__show-challenges-btn {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .filter__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .filter__columns {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .filter__type,
+  .filter__rating,
+  .filter__tags {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .filter__search {
+    align-items: stretch;
+    margin: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .filter__search-title {
+    width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .filter__search-input {
+    width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  body.filter-modal-open {
+    overflow: hidden;
+  }
+}
+
 .challenges__card {
   list-style-type: none;
   scroll-snap-align: center;

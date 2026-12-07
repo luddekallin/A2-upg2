@@ -47,18 +47,17 @@
 @keyframes modalSlideDown {
   0% {
     opacity: 0;
-    transform: translateY(-50px);
+    transform: translateY(-30px);
   }
   50% {
-    opacity: 0.5;
+    opacity: 1;
     transform: translateY(10px);
   }
   70% {
-    opacity: 1;
-    transform: translateY(5px);
+    transform: translateY(-5px);
   }
   80% {
-    transform: translateY(10px);
+    transform: translateY(5px);
   }
   100% {
     transform: translateY(0);
@@ -357,6 +356,62 @@ input[type=date]::-webkit-calendar-picker-indicator {
   color: black;
   border-color: #99a7b4;
 }
+.filter__tag-switch {
+  position: relative;
+  display: flex;
+  justify-content: space-around;
+  width: 2.5rem;
+  height: 1.25rem;
+}
+.filter__tag-switch__container {
+  display: flex;
+  flex-direction: row;
+  font-size: 0.7rem;
+  align-items: center;
+  padding: 0.5rem;
+}
+.filter__tag-switch__txt {
+  padding: 0.3rem;
+}
+.filter__tag-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.filter__tag-switch input:checked + .filter__tag-switch__slider {
+  background-color: #72808a;
+}
+.filter__tag-switch input:checked + .filter__tag-switch__slider:before {
+  transform: translateX(1.15rem);
+  -webkit-transform: translateX(1.15rem);
+}
+.filter__tag-switch input:focus {
+  box-shadow: 0 0 1px #72808a;
+}
+.filter__tag-switch__slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 2rem;
+  background-color: #99a7b4;
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+}
+.filter__tag-switch__slider:before {
+  position: absolute;
+  content: "";
+  height: 1rem;
+  width: 1rem;
+  left: 0.15rem;
+  bottom: 0.12rem;
+  border-radius: 50%;
+  background-color: white;
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+}
 .filter__search {
   display: flex;
   flex-direction: column;
@@ -550,6 +605,16 @@ input[type=date]::-webkit-calendar-picker-indicator {
   min-height: 8.5rem;
 }
 
+@keyframes challengeFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
 .info-modal {
   position: fixed;
   inset: 0;
@@ -567,8 +632,6 @@ input[type=date]::-webkit-calendar-picker-indicator {
 .info-modal__content {
   position: relative;
   z-index: 1;
-  width: min(92vw, 39rem);
-  max-height: 85vh;
   margin: 8vh auto 0;
   padding: 2rem 1.5rem;
   overflow-y: auto;
@@ -635,16 +698,6 @@ body.info-modal-open {
   }
 }
 
-@keyframes challengeFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
 @keyframes fade-in {
   from {
     opacity: 0;

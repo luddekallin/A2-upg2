@@ -4,26 +4,22 @@
 @keyframes modalSlideDown {
   0% {
     opacity: 0;
-    transform: translateY(-30px);
+    transform: translateY(-50px);
   }
-
-  50%{
-    opacity: 1;
+  50% {
+    opacity: 0.5;
     transform: translateY(10px);
   }
-
-  70%{
-    transform: translateY(-5px);
-  }
-
-  80%{
+  70% {
+    opacity: 1;
     transform: translateY(5px);
   }
-
+  80% {
+    transform: translateY(10px);
+  }
   100% {
     transform: translateY(0);
   }
-
 }
 
 .room-booking-modal {

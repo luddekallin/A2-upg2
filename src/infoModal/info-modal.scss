@@ -85,11 +85,16 @@ body.info-modal-open {
   @media (max-width: 767px) {
     position: absolute;
     inset: 0;
-    width: 100%;
+    box-sizing: border-box;
+    min-width: auto;
+    width: 100dvw;
     max-width: none;
-    max-height: 100vh;
+    height: auto;
+    max-height: 100dvh;
     margin: 0;
+    padding: 2rem 1.5rem;
     border-radius: 0;
     box-shadow: none;
+    overflow-y: auto;
   }
 }

@@ -1121,7 +1121,7 @@ h4 {
   scroll-snap-type: x mandatory;
   padding-top: 1.5rem;
   padding-bottom: 3.5rem;
-  margin-botton: -2rem;
+  margin-bottom: -2rem;
 }
 @media screen and (min-width: 870px) {
   .popular-rooms {

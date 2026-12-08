@@ -120,10 +120,14 @@ export function filterChallenges(challenges) {
     const matchesTag =
       activeFilters.tag.length === 0 ||
       activeFilters.tag.every((tag) => challenge.labels.includes(tag));
+      
     const searchText = activeFilters.searchText.toLowerCase();
-    const matchesSearch =
+    let matchesSearch = challenge;
+    if(searchText.length > 2){
+      matchesSearch =
       challenge.title.toLowerCase().includes(searchText) ||
       challenge.description.toLowerCase().includes(searchText);
+    }
 
     return matchesRating && matchesType && matchesTag && matchesSearch;
   });
@@ -201,16 +205,67 @@ function removeItem(itemToRemove) {
 //   document.querySelector("#filter-online").checked = false;
 // }
 
-const filterBtnContainer = document.getElementById("filterButton");
-const filterBlockContainer = document.getElementById("filterBlock");
-const filterBtnCloseContainer = document.getElementById("closeButton");
+const filterButton = document.getElementById("filterButton");
+const filterModal = document.getElementById("filterModal");
+const filterOverlay = document.getElementById("filterModalOverlay");
+const filterBlock = document.getElementById("filterBlock");
+const closeButton = document.getElementById("closeButton");
+const showChallengesButton = document.getElementById("showChallengesButton");
 
-filterBtnContainer.addEventListener("click", (event) => {
-  filterBtnContainer.classList.add("hidden");
-  filterBlockContainer.classList.remove("hidden");
-});
+const isMobile = () => window.matchMedia("(max-width: 767px)").matches;
+let isFilterOpen = false;
 
-filterBtnCloseContainer.addEventListener("click", (event) => {
-  filterBlockContainer.classList.add("hidden");
-  filterBtnContainer.classList.remove("hidden");
+function openFilterModal() {
+  if (!isMobile()) {
+    filterBlock.classList.remove("hidden");
+    return;
+  }
+  filterBlock.classList.remove("hidden");
+
+  filterModal.classList.add("filter-modal--open");
+  filterModal.setAttribute("aria-hidden", "false");
+  document.body.classList.add("filter-modal-open");
+
+  closeButton.focus();
+}
+
+function closeFilterModal() {
+  isFilterOpen = false;
+  if (!isMobile()) {
+    filterBlock.classList.add("hidden");
+    return;
+  }
+
+  filterModal.classList.remove("filter-modal--open");
+  filterModal.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("filter-modal-open");
+  filterBlock.classList.add("hidden");
+
+  filterButton.focus();
+}
+
+
+if (showChallengesButton) {
+  showChallengesButton.addEventListener("click", () => {
+    updateFilteredChallenges();
+    closeFilterModal();
+  });
+}
+
+filterButton.addEventListener("click", openFilterModal);
+closeButton.addEventListener("click", closeFilterModal);
+filterOverlay.addEventListener("click", closeFilterModal);
+
+window.addEventListener("resize", () => {
+  if (!isMobile()) {
+    filterModal.classList.remove("filter-modal--open");
+    filterModal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("filter-modal-open");
+
+    if (isFilterOpen) {
+      filterBlock.classList.remove("hidden");
+    } else {
+      filterBlock.classList.add("hidden");
+    }
+  }
 });

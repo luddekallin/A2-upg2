@@ -1,4 +1,4 @@
-@use "../styles/_mixins";
+@use "../styles/_mixins" as *;
 .challenges {
   padding: 0 1rem;
 
@@ -8,17 +8,7 @@
     margin: 2rem 0 1rem;
   }
   &__filter-btn {
-    display: block;
-    margin: 0 auto;
-    margin-bottom: 1.5rem;
-    cursor: pointer;
-    background-color: transparent;
-    border: 2px solid #36769d;
-    color: #36769d;
-    font-size: 0.8rem;
-    font-weight: 700;
-    padding: 0.6rem 1.5rem;
-    border-radius: 5px;
+    @include btn-blue;
   }
   &__rooms {
     display: grid;
@@ -31,6 +21,10 @@
     }
     @media screen and (min-width: 1280px) {
       grid-template-columns: 1fr 1fr 1fr;
+    }
+    @media screen and (min-width: 1700px) {
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      max-width: 64rem;
     }
   }
 }

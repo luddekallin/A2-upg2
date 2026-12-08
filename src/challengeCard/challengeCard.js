@@ -1,25 +1,29 @@
-export function createChallengeCard(challenge, design = "figma") {
+export function createChallengeCard(challenge) {
   const card = document.createElement("div");
   card.className = "challenges__card";
-  if (design === "wireframe") {
-    card.classList.add("challenges__card--wireframe");
-  }
   card.dataset.challengeId = challenge.id;
   card.dataset.challengeType = challenge.type;
   card.id = challenge.id;
 
   const stars = createRatingStars(challenge.rating);
   const participants = `${challenge.minParticipants}-${challenge.maxParticipants} participants`;
+  const iconSrc =
+    challenge.type === "online" ? "/images/laptop.svg" : "/images/house.svg";
 
   card.innerHTML = `
-  
+  <div class="challenges__card__media">
     <img
       class="challenges__card__img challenges__card-img"
       src="${challenge.image}"
       alt="${challenge.title}"
       loading="lazy"
     />
-
+     <img
+        class="challenges__card__icon"
+        src="${iconSrc}"
+        alt=""
+      />
+    </div>
     <div class="challenges__card__content">
       <h3 class="challenges__card__title">${challenge.title} ${challenge.type === "online" ? "Online" : "On-site"}</h3>
       <div class="challenges__card__meta">
@@ -46,8 +50,6 @@ export function createChallengeCard(challenge, design = "figma") {
       </div>
     </div>
   `;
-  if (design === "wireframe") {
-    const image = card.querySelector(".challenges__card__img");
 
     const media = document.createElement("div");
     media.className = "challenges__card-media";
@@ -82,8 +84,8 @@ export function createChallengeCard(challenge, design = "figma") {
     if (challenge.type === "online") {
       button.textContent = "Take challenge online";
     }
-  }
-  return card;
+
+    return card;
 }
 
 export function createRatingStars(rating) {

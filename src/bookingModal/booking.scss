@@ -1,11 +1,32 @@
 @use "../styles/mixins";
+@use "../styles/variables" as *;
+
+@keyframes modalSlideDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  50% {
+    opacity: 0.5;
+    transform: translateY(10px);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(5px);
+  }
+  80% {
+    transform: translateY(10px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
 
 .room-booking-modal {
   display: none;
   position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  inset: 0;
+  margin: auto;
   width: 80vw;
   max-width: 1000px;
   height: 350px;
@@ -15,11 +36,12 @@
 
 .room-booking-modal--active {
   display: flex;
+  animation: modalSlideDown 0.3s ease forwards;
 }
 
 .room-booking-modal__content {
   position: relative;
-  background-color: #011827;
+  background-color: $primary-color;
   color: white;
   width: 800px;
   max-width: 90%;
@@ -50,7 +72,8 @@
   margin-top: -4rem;
 
   input[type="text"],
-  input[type="email"] {
+  input[type="email"],
+  input[type="tel"] {
     width: 50%;
   }
 
@@ -123,7 +146,7 @@
   display: block;
   width: 180px;
   height: 35px;
-  background-color: #011827;
+  background-color: $primary-color;
   color: white;
   border: 2px solid white;
   border-radius: 4px;
@@ -133,17 +156,12 @@
 #email,
 .booking-form__times,
 .booking-form__participants {
-  background-color: #011827;
+  background-color: $primary-color;
   color: white;
   border: 2px solid white;
   border-radius: 4px;
   height: 32px;
   padding: 0 0.5rem;
-}
-
-#name,
-#email {
-  width: 280px;
 }
 
 .booking-form__times,
@@ -158,7 +176,7 @@
 }
 
 input[type="date"] {
-  background-color: #011827;
+  background-color: $primary-color;
   color: white;
 }
 

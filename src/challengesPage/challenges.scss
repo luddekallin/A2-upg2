@@ -13,6 +13,7 @@
   &__rooms {
     display: grid;
     grid-template-columns: 1fr;
+    justify-items: center;
     gap: 1rem;
     max-width: 48rem;
     margin: 0 auto;

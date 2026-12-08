@@ -28,6 +28,7 @@
 .challenges__rooms {
   display: grid;
   grid-template-columns: 1fr;
+  justify-items: center;
   gap: 1rem;
   max-width: 48rem;
   margin: 0 auto;
@@ -52,17 +53,18 @@
 @keyframes modalSlideDown {
   0% {
     opacity: 0;
-    transform: translateY(-30px);
+    transform: translateY(-50px);
   }
   50% {
-    opacity: 1;
+    opacity: 0.5;
     transform: translateY(10px);
   }
   70% {
-    transform: translateY(-5px);
+    opacity: 1;
+    transform: translateY(5px);
   }
   80% {
-    transform: translateY(5px);
+    transform: translateY(10px);
   }
   100% {
     transform: translateY(0);
@@ -694,7 +696,8 @@ input[type=date]::-webkit-calendar-picker-indicator {
 
 .challenges__rooms .challenges__card,
 .popular-rooms .challenges__card {
-  height: auto;
+  width: 14rem;
+  height: 17rem;
   min-height: 17rem;
 }
 .challenges__rooms .challenges__card__media,
@@ -743,6 +746,8 @@ input[type=date]::-webkit-calendar-picker-indicator {
 .info-modal__content {
   position: relative;
   z-index: 1;
+  width: min(92vw, 39rem);
+  max-height: 85vh;
   margin: 8vh auto 0;
   padding: 2rem 1.5rem;
   overflow-y: auto;
@@ -1138,10 +1143,9 @@ h4 {
     margin-bottom: 3rem;
   }
 }
-@media screen and (min-width: 1220px) {
+@media screen and (min-width: 1140px) {
   .popular-rooms {
     justify-content: center;
-    margin-left: -1.5rem;
   }
 }
 .popular-rooms__room {

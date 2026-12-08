@@ -216,12 +216,15 @@ const isMobile = () => window.matchMedia("(max-width: 767px)").matches;
 let isFilterOpen = false;
 
 function openFilterModal() {
+  isFilterOpen = true;
+
+  filterButton.classList.add("filter-button--hidden");
+
   if (!isMobile()) {
     filterBlock.classList.remove("hidden");
     return;
   }
   filterBlock.classList.remove("hidden");
-
   filterModal.classList.add("filter-modal--open");
   filterModal.setAttribute("aria-hidden", "false");
   document.body.classList.add("filter-modal-open");
@@ -231,6 +234,7 @@ function openFilterModal() {
 
 function closeFilterModal() {
   isFilterOpen = false;
+  filterButton.classList.remove("filter-button--hidden");
   if (!isMobile()) {
     filterBlock.classList.add("hidden");
     return;
@@ -264,8 +268,12 @@ window.addEventListener("resize", () => {
 
     if (isFilterOpen) {
       filterBlock.classList.remove("hidden");
+      filterButton.classList.add("filter-button--hidden");
     } else {
       filterBlock.classList.add("hidden");
+      filterButton.classList.remove("filter-button--hidden");
     }
+  } else {
+    filterButton.classList.remove("filter-button--hidden");
   }
 });

@@ -226,6 +226,7 @@ bookingForm?.addEventListener("submit", function (e) {
 
   const name = document.querySelector("#name")?.value ?? "";
   const email = document.querySelector("#email")?.value ?? "";
+  const phone = document.querySelector("#phone")?.value ?? "";
   const time = timesSelect?.value ?? "";
   const participants = participantsInput?.value ?? "";
 
@@ -234,6 +235,7 @@ bookingForm?.addEventListener("submit", function (e) {
     date: selectedDate,
     name,
     email,
+    phone,
     time,
     participants,
   });

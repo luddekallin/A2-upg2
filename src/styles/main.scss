@@ -356,11 +356,15 @@ h4 {
 .popular-rooms {
   display: flex;
   min-height: 19rem;
-  overflow: scroll;
+  overflow-x: auto;
+  overflow-y: hidden;
   scroll-snap-type: x mandatory;
+  padding-top: 1.5rem;
+  padding-bottom: 3.5rem;
+  margin-botton: -2rem;
 
   @media screen and (min-width: $medium-screen-breakpoint) {
-    margin-bottom: 3rem;
+    margin-bottom: 1rem;
   }
 
   @media screen and (min-width: 1220px) {

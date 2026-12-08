@@ -52,18 +52,17 @@
 @keyframes modalSlideDown {
   0% {
     opacity: 0;
-    transform: translateY(-50px);
+    transform: translateY(-30px);
   }
   50% {
-    opacity: 0.5;
+    opacity: 1;
     transform: translateY(10px);
   }
   70% {
-    opacity: 1;
-    transform: translateY(5px);
+    transform: translateY(-5px);
   }
   80% {
-    transform: translateY(10px);
+    transform: translateY(5px);
   }
   100% {
     transform: translateY(0);
@@ -504,6 +503,11 @@ input[type=date]::-webkit-calendar-picker-indicator {
   font-weight: 700;
   padding: 0.6rem 1.5rem;
   border-radius: 5px;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+.filter__show-challenges-btn:hover {
+  background-color: #36769d;
+  color: white;
 }
 @media (max-width: 767px) {
   .filter__show-challenges-btn {
@@ -691,6 +695,23 @@ input[type=date]::-webkit-calendar-picker-indicator {
   min-height: 8.5rem;
 }
 
+@keyframes challengeFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.challenges__card {
+  transition: box-shadow 0.3s ease;
+}
+.challenges__card:hover {
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
 .info-modal {
   position: fixed;
   inset: 0;
@@ -708,8 +729,6 @@ input[type=date]::-webkit-calendar-picker-indicator {
 .info-modal__content {
   position: relative;
   z-index: 1;
-  width: min(92vw, 39rem);
-  max-height: 85vh;
   margin: 8vh auto 0;
   padding: 2rem 1.5rem;
   overflow-y: auto;
@@ -776,16 +795,6 @@ body.info-modal-open {
   }
 }
 
-@keyframes challengeFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -1107,12 +1116,16 @@ h4 {
 .popular-rooms {
   display: flex;
   min-height: 19rem;
-  overflow: scroll;
+  overflow-x: auto;
+  overflow-y: hidden;
   scroll-snap-type: x mandatory;
+  padding-top: 1.5rem;
+  padding-bottom: 3.5rem;
+  margin-botton: -2rem;
 }
 @media screen and (min-width: 870px) {
   .popular-rooms {
-    margin-bottom: 3rem;
+    margin-bottom: 1rem;
   }
 }
 @media screen and (min-width: 1220px) {
@@ -1325,7 +1338,7 @@ h4 {
   color: white;
   transition: color 0.25s ease;
 }
-.footer__site-map__list__online::after, .footer__site-map__list__on-site::after {
+.footer__site-map__list__online::after, .footer__site-map__list__on-site::after, .footer__site-map__list__story::after {
   content: "";
   position: absolute;
   left: 0;
@@ -1337,11 +1350,11 @@ h4 {
   transform-origin: left;
   transition: transform 0.25s ease;
 }
-.footer__site-map__list__online:hover, .footer__site-map__list__on-site:hover {
+.footer__site-map__list__online:hover, .footer__site-map__list__on-site:hover, .footer__site-map__list__story:hover {
   cursor: pointer;
   color: #8acfe5;
 }
-.footer__site-map__list__online:hover::after, .footer__site-map__list__on-site:hover::after {
+.footer__site-map__list__online:hover::after, .footer__site-map__list__on-site:hover::after, .footer__site-map__list__story:hover::after {
   transform: scaleX(1);
 }
 .footer__follow {
@@ -1355,12 +1368,4 @@ h4 {
   list-style-type: none;
   padding: 0;
   margin: 0;
-}
-
-.challenges__card {
-  transition: box-shadow 0.3s ease;
-}
-
-.challenges__card:hover {
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
 }

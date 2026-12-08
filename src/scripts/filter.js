@@ -207,18 +207,6 @@ function removeItem(itemToRemove) {
   activeFilters.tag.splice(index, 1);
 }
 
-// TODO: once the filter block is implemented, filtering by type (via 1st page buttons) should be updated
-// const urlParams = new URLSearchParams(window.location.search);
-// const challengeType = urlParams.get("challengeType");
-
-// if (challengeType === "online") {
-//   document.querySelector("#filter-onsite").checked = false;
-// }
-
-// if (challengeType === "onsite") {
-//   document.querySelector("#filter-online").checked = false;
-// }
-
 const filterButton = document.getElementById("filterButton");
 const filterModal = document.getElementById("filterModal");
 const filterOverlay = document.getElementById("filterModalOverlay");

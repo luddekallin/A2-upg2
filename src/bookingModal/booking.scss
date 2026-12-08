@@ -72,7 +72,8 @@
   margin-top: -4rem;
 
   input[type="text"],
-  input[type="email"] {
+  input[type="email"],
+  input[type="tel"] {
     width: 50%;
   }
 
@@ -161,11 +162,6 @@
   border-radius: 4px;
   height: 32px;
   padding: 0 0.5rem;
-}
-
-#name,
-#email {
-  width: 280px;
 }
 
 .booking-form__times,

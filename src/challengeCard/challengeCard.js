@@ -8,7 +8,7 @@ export function createChallengeCard(challenge) {
   const stars = createRatingStars(challenge.rating);
   const participants = `${challenge.minParticipants}-${challenge.maxParticipants} participants`;
   const iconSrc =
-    challenge.type === "online" ? "/images/laptop.svg" : "/images/house.svg";
+    challenge.type === "online" ? "../images/laptop.svg" : "../images/house.svg";
 
   card.innerHTML = `
   <div class="challenges__card__media">
@@ -51,43 +51,8 @@ export function createChallengeCard(challenge) {
     </div>
   `;
 
-    const media = document.createElement("div");
-    media.className = "challenges__card-media";
-
-    image.before(media);
-    media.appendChild(image);
-    image.src = "../images/main-img.png";
-    const icon = document.createElement("img");
-    if (challenge.type === "online") {
-      icon.src = "../images/laptop.svg";
-    } else {
-      icon.src = "../images/house.svg";
-    }
-    icon.className = "challenges__card-icon";
-    icon.alt = "";
-    media.appendChild(icon);
-    const rating = card.querySelector(".challenges__card__stars");
-
-    rating.classList.add("challenges__card-rating");
-
-    media.appendChild(rating);
-    const title = card.querySelector(".challenges__card__title");
-    title.classList.add("challenges__card-title");
-    const participantsText = card.querySelector(
-      ".challenges__card__participants",
-    );
-    participantsText.classList.add("challenges__card-participants");
-    const description = card.querySelector(".challenges__card__text");
-    description.classList.add("challenges__card-description");
-    const button = card.querySelector(".challenges__card__btn");
-    button.classList.add("challenges__card-btn");
-    if (challenge.type === "online") {
-      button.textContent = "Take challenge online";
-    }
-
-    return card;
+  return card;
 }
-
 export function createRatingStars(rating) {
   const maxRating = 5;
   let stars = "";

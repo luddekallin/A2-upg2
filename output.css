@@ -19,9 +19,7 @@
   font-weight: 700;
   padding: 0.6rem 1.5rem;
   border-radius: 5px;
-  transition:
-    background-color 0.25s ease,
-    color 0.25s ease;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 .challenges__filter-btn:hover {
   background-color: #36769d;
@@ -31,6 +29,7 @@
   display: grid;
   grid-template-columns: 1fr;
   justify-items: center;
+  justify-content: center;
   gap: 1rem;
   max-width: 48rem;
   margin: 0 auto;
@@ -121,12 +120,12 @@
   max-width: 450px;
   margin-top: -4rem;
 }
-.booking-form input[type="text"],
-.booking-form input[type="email"] {
+.booking-form input[type=text],
+.booking-form input[type=email],
+.booking-form input[type=tel] {
   width: 50%;
 }
-.booking-form__times,
-.booking-form__participants {
+.booking-form__times, .booking-form__participants {
   width: 25%;
 }
 .booking-form__submit {
@@ -165,9 +164,7 @@
   padding: 0.6rem 1.5rem;
   border-radius: 4px;
   text-decoration: none;
-  transition:
-    background-color 0.25s ease,
-    color 0.25s ease;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 .confirm-booking-btn:hover,
 .booking-form__submit:hover {
@@ -213,6 +210,7 @@
   border-radius: 4px;
 }
 
+#phone,
 #name,
 #email,
 .booking-form__times,
@@ -223,11 +221,6 @@
   border-radius: 4px;
   height: 32px;
   padding: 0 0.5rem;
-}
-
-#name,
-#email {
-  width: 280px;
 }
 
 .booking-form__times,
@@ -241,12 +234,12 @@
   bottom: 2rem;
 }
 
-input[type="date"] {
+input[type=date] {
   background-color: #021928;
   color: white;
 }
 
-input[type="date"]::-webkit-calendar-picker-indicator {
+input[type=date]::-webkit-calendar-picker-indicator {
   filter: invert(1);
 }
 
@@ -369,9 +362,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   margin: 0.05rem 0.03rem;
   cursor: pointer;
 }
-.filter__tag-btn:hover,
-.filter__tag-btn--active,
-.filter__tag-btn[aria-pressed="true"] {
+.filter__tag-btn:hover, .filter__tag-btn--active, .filter__tag-btn[aria-pressed=true] {
   background-color: #72808a;
   color: black;
   border-color: #99a7b4;
@@ -467,7 +458,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   flex-direction: row-reverse;
   align-items: center;
 }
-.star-rating input[type="radio"] {
+.star-rating input[type=radio] {
   display: none;
 }
 .star-rating label {
@@ -488,12 +479,12 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 .star-rating label:hover .star-empty,
 .star-rating label:hover ~ label .star-empty,
-.star-rating input[type="radio"]:checked ~ label .star-empty {
+.star-rating input[type=radio]:checked ~ label .star-empty {
   display: none;
 }
 .star-rating label:hover .star-filled,
 .star-rating label:hover ~ label .star-filled,
-.star-rating input[type="radio"]:checked ~ label .star-filled {
+.star-rating input[type=radio]:checked ~ label .star-filled {
   display: block;
 }
 
@@ -741,9 +732,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   padding: 0.6rem 1.5rem;
   border-radius: 4px;
   text-decoration: none;
-  transition:
-    background-color 0.25s ease,
-    color 0.25s ease;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 .challenges__card__btn:hover {
   background-color: #810701;
@@ -1088,9 +1077,7 @@ h4 {
   color: black;
   text-decoration: none;
   border-radius: 5px;
-  transition:
-    background-color 0.25s ease,
-    color 0.25s ease;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 .btns__on-site:hover {
   background-color: #082451;
@@ -1112,9 +1099,7 @@ h4 {
   font-weight: bold;
   color: #36769d;
   text-decoration: underline;
-  transition:
-    background-color 0.25s ease,
-    color 0.25s ease;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 .btns__online:hover {
   color: #082451;
@@ -1330,9 +1315,7 @@ h4 {
   padding: 0.6rem 1.5rem;
   border-radius: 4px;
   text-decoration: none;
-  transition:
-    background-color 0.25s ease,
-    color 0.25s ease;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 .panels__1__btn:hover {
   background-color: #810701;
@@ -1371,9 +1354,7 @@ h4 {
   padding: 0.6rem 1.5rem;
   border-radius: 4px;
   text-decoration: none;
-  transition:
-    background-color 0.25s ease,
-    color 0.25s ease;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 .panels__2__btn:hover {
   background-color: #810701;
@@ -1424,9 +1405,7 @@ h4 {
   padding: 0;
   margin: 0;
 }
-.footer__site-map__list__online,
-.footer__site-map__list__on-site,
-.footer__site-map__list__story {
+.footer__site-map__list__online, .footer__site-map__list__on-site, .footer__site-map__list__story {
   position: relative;
   display: inline-block;
   line-height: 1.1;
@@ -1464,12 +1443,4 @@ h4 {
   list-style-type: none;
   padding: 0;
   margin: 0;
-}
-
-.challenges__card {
-  transition: box-shadow 0.3s ease;
-}
-
-.challenges__card:hover {
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
 }

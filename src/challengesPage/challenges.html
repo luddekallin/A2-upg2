@@ -13,7 +13,10 @@
       property="og:image"
       content="https://luddekallin.github.io/A2-upg2/images/main-img.png"
     />
-    <meta property="og:url" content="https://luddekallin.github.io/A2-upg2/src/challengesPage/challenges.html">
+    <meta
+      property="og:url"
+      content="https://luddekallin.github.io/A2-upg2/src/challengesPage/challenges.html"
+    />
     <meta property="og:type" content="website" />
 
     <link
@@ -205,7 +208,13 @@
           <input type="email" id="email" required />
 
           <label for="phone">Phone number</label>
-          <input type="tel" id="phone" required />
+          <input
+            type="tel"
+            id="phone"
+            pattern="[0-9]{3}-[0-9]{7}"
+            placeholder="070-1234567"
+            required
+          />
 
           <label for="times">What time?</label>
           <select id="times" class="booking-form__times"></select>

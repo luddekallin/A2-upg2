@@ -25,6 +25,10 @@
   background-color: #36769d;
   color: white;
 }
+.challenges__filter-btn.filter-button--hidden {
+  visibility: hidden;
+  pointer-events: none;
+}
 .challenges__rooms {
   display: grid;
   grid-template-columns: 1fr;

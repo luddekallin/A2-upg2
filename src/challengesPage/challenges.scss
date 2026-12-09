@@ -9,6 +9,10 @@
   }
   &__filter-btn {
     @include btn-blue;
+    &.filter-button--hidden {
+      visibility: hidden;
+      pointer-events: none;
+    }
   }
   &__rooms {
     display: grid;

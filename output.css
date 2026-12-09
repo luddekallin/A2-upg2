@@ -30,6 +30,7 @@
 .challenges__rooms {
   display: grid;
   grid-template-columns: 1fr;
+  justify-items: center;
   gap: 1rem;
   max-width: 48rem;
   margin: 0 auto;
@@ -704,7 +705,8 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
 .challenges__rooms .challenges__card,
 .popular-rooms .challenges__card {
-  height: auto;
+  width: 14rem;
+  height: 17rem;
   min-height: 17rem;
 }
 .challenges__rooms .challenges__card__media,
@@ -1163,10 +1165,9 @@ h4 {
     margin-bottom: 1rem;
   }
 }
-@media screen and (min-width: 1220px) {
+@media screen and (min-width: 1140px) {
   .popular-rooms {
     justify-content: center;
-    margin-left: -1.5rem;
   }
 }
 .popular-rooms__room {

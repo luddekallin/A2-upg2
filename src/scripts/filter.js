@@ -8,6 +8,7 @@ const activeFilters = {
   searchText: "",
   includeOnline: initialType === "onsite" ? false : true,
   includeOnsite: initialType === "online" ? false : true,
+  matchAllTags: true,
 };
 
 // Här sparas alla original-challenges när de hämtats från API:et
@@ -119,14 +120,20 @@ export function filterChallenges(challenges) {
 
     const matchesTag =
       activeFilters.tag.length === 0 ||
-      activeFilters.tag.every((tag) => challenge.labels.includes(tag));
-      
+      (activeFilters.matchAllTags
+        ? activeFilters.tag.every((tag) =>
+            challenge.labels.includes(tag),
+          )
+        : activeFilters.tag.some((tag) =>
+            challenge.labels.includes(tag),
+          ));
+
     const searchText = activeFilters.searchText.toLowerCase();
     let matchesSearch = challenge;
     if(searchText.length > 2){
       matchesSearch =
-      challenge.title.toLowerCase().includes(searchText) ||
-      challenge.description.toLowerCase().includes(searchText);
+        challenge.title.toLowerCase().includes(searchText) ||
+        challenge.description.toLowerCase().includes(searchText);
     }
 
     return matchesRating && matchesType && matchesTag && matchesSearch;
@@ -187,23 +194,18 @@ for (let i = 0; i < tagBtns.length; i++) {
   });
 }
 
+//skapar eventlistener för switch
+const tagSwitch = document.querySelector("#tagSwitch");
+tagSwitch.addEventListener("change", (event) => {
+  activeFilters.matchAllTags = !event.target.checked;
+  updateFilteredChallenges();
+});
+
 //function för att hitta och ta bort tag från activeFilters
 function removeItem(itemToRemove) {
   const index = activeFilters.tag.indexOf(itemToRemove);
   activeFilters.tag.splice(index, 1);
 }
-
-// TODO: once the filter block is implemented, filtering by type (via 1st page buttons) should be updated
-// const urlParams = new URLSearchParams(window.location.search);
-// const challengeType = urlParams.get("challengeType");
-
-// if (challengeType === "online") {
-//   document.querySelector("#filter-onsite").checked = false;
-// }
-
-// if (challengeType === "onsite") {
-//   document.querySelector("#filter-online").checked = false;
-// }
 
 const filterButton = document.getElementById("filterButton");
 const filterModal = document.getElementById("filterModal");

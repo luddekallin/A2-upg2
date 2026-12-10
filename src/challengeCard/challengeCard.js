@@ -7,8 +7,11 @@ export function createChallengeCard(challenge) {
 
   const stars = createRatingStars(challenge.rating);
   const participants = `${challenge.minParticipants}-${challenge.maxParticipants} participants`;
+  const basePath = window.location.pathname.includes("/src/")
+    ? "../../images/"
+    : "images/";
   const iconSrc =
-    challenge.type === "online" ? "/images/laptop.svg" : "/images/house.svg";
+    basePath + (challenge.type === "online" ? "laptop.svg" : "house.svg");
 
   card.innerHTML = `
   <div class="challenges__card__media">
